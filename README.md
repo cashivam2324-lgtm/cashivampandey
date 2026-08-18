@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shivam Pandey & Company — Website
 
-## Getting Started
+Marketing site for Shivam Pandey & Company, Chartered Accountants. Built with
+Next.js (App Router), Tailwind CSS, shadcn/ui, Lucide icons and Motion.
 
-First, run the development server:
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit the firm's content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Almost everything text-based — firm name, phone numbers, email, team members,
+and the services list — lives in one file:
 
-## Learn More
+**[`src/lib/site-config.ts`](src/lib/site-config.ts)**
 
-To learn more about Next.js, take a look at the following resources:
+Change a name, phone number or service there and it updates everywhere on
+the site automatically (navbar, footer, home, services, team, contact).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A few things to fill in when you're ready:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Office address** — not included yet (none was provided). Add it to
+  `firm` in `site-config.ts` and to the Contact page once you have one.
+- **Team member roles/bios** — `Ananya Pandey`'s title is a generic
+  placeholder ("Associate"); update it in `site-config.ts` to their actual
+  role.
+- **ICAI membership numbers / firm registration number**, if you want them
+  displayed — currently the site only says "ICAI-qualified" generically.
 
-## Deploy on Vercel
+## Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/app/` — one folder per page (`/`, `/about`, `/services`, `/team`,
+  `/contact`)
+- `src/components/layout/` — navbar and footer
+- `src/components/ui/` — shadcn/ui components
+- `src/components/seal.tsx` — the circular firm-seal graphic used on the
+  hero, About page and footer
+- `src/app/globals.css` — color and font tokens
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact channels
+
+The "Call Now" / "WhatsApp Us" / email buttons are plain links (`tel:`,
+`https://wa.me/…`, `mailto:`) — there's no backend or contact-form server to
+maintain. If you later want a real contact form that emails submissions,
+that needs a small API route plus an email service (e.g. Resend) — ask
+whoever maintains this site to add it.
+
+## Build & deploy
+
+```bash
+npm run build
+npm run start   # serve the production build locally
+```
+
+The site is a static-friendly Next.js app — it deploys cleanly to Vercel,
+or any Node host that can run `next start`.
